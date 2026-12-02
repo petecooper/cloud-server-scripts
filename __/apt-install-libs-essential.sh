@@ -15,17 +15,24 @@ linux-headers-amd64 \
 && echo popularity-contest popularity-contest/participate boolean true | \
 sudo debconf-set-selections \
 && sudo apt -y install \
+popularity-contest \
+&& sudo apt -y install \
+--no-install-recommends \
+ksmtuned \
+&& sudo apt -y install \
 apt-transport-https \
 autoconf \
 autoconf-archive \
 automake \
 autotools-dev \
+binutils \
+binutils-dev \
+binutils-gold \
 bison \
 bpftool \
 bpftune \
 build-essential \
 ccache \
-certbot \
 clang \
 cmake \
 cpio \
@@ -34,22 +41,20 @@ debian-goodies \
 dialog \
 dkms \
 dpkg-dev \
-fio \
-flent \
-flex \
+furo \
 g++ \
 gcc \
 gettext \
-gosu \
+golang \
 gpgv \
 graphviz \
 htop \
+ktls-utils \
 lbzip2 \
 libaio-dev \
 libarchive-dev \
 libargon2-dev \
 libatomic-ops-dev \
-libavif-dev \
 libbison-dev \
 libboost-dev \
 libbpf-dev \
@@ -60,60 +65,38 @@ libbsd-dev \
 libbz2-dev \
 libcap-dev \
 libcap-ng-dev \
-libcfitsio-dev \
-libcgif-dev \
 libcurl4-openssl-dev \
 libdeflate-dev \
 libedit-dev \
-libelf-dev \
 libev-dev \
 libevent-dev \
-libexif-dev \
 libexpat1-dev \
-libfftw3-dev \
 libfl-dev \
-libfontconfig-dev \
-libfontconfig1 \
 libgcrypt20-dev \
-libgd-dev \
 libgeoip-dev \
-libglib2.0-dev \
-libheif-dev \
-libhwy-dev \
-libibverbs-dev \
 libicu-dev \
-libimagequant-dev \
 libjansson-dev \
 libjemalloc-dev \
-libjpeg-dev \
 libjson-c-dev \
-libjxl-dev \
 libkrb5-dev \
 libldap-dev \
 liblua5.4-dev \
 liblz4-dev \
-libmagic-dev \
-libmagickcore-dev \
 libmaxminddb-dev \
 libmemcached-dev \
 libmemcached-tools \
-libmnl-dev \
 libncurses-dev \
 libnet1-dev \
 libonig-dev \
-libopenslide-dev \
 libpcap-dev \
 libpcre2-dev \
-libpng-dev \
-libpoppler-glib-dev \
 libproc2-dev \
 libprotobuf-dev \
 libpsl-dev \
-librdmacm-dev \
 libsasl2-dev \
 libsasl2-modules-gssapi-mit \
+libsnappy-dev \
 libsodium-dev \
-libspng-dev \
 libsqlite3-dev \
 libssh-dev \
 libssl-dev \
@@ -121,20 +104,17 @@ libsystemd-dev \
 libtirpc-dev \
 libtool \
 libudev-dev \
+libudns-dev \
 libuv1-dev \
-libwebp-dev \
 libxslt1-dev \
 libyaml-dev \
 libzip-dev \
 libzstd-dev \
 llvm \
-llvm-dev \
 locate \
 lrzip \
 lz4 \
 make \
-mc \
-meson \
 moreutils \
 multitail \
 musl \
@@ -148,40 +128,30 @@ pigz \
 pixz \
 pkg-config \
 plzip \
-popularity-contest \
-python3-dev \
 python3-docutils \
-python3-git \
-python3-semantic-version \
 python3-sphinx \
 rdap \
 re2c \
-rsync \
 scons \
-screen \
-sqlite3 \
 swig \
 tuned \
 unzip \
 uuid-dev \
 whois \
-wireguard \
 xfsprogs \
 xxd \
 zip \
 zlib1g-dev \
 zstd \
-&& sudo apt -y --no-install-recommends install \
-ksmtuned \
-&& sudo apt -y install \
-&& sudo apt -y dist-upgrade \
-&& sudo apt -y clean \
-&& sudo apt -y autoclean \
-&& sudo apt -y autoremove --purge \
 && dpkg -l linux-{image,headers}-* | \
 awk '/^ii/{print $2}' | \
 grep -E '[0-9]+\.[0-9]+\.[0-9]+' | \
 grep -v "$(uname -r | \
 cut -d- -f-2)" | \
 xargs sudo apt -y purge \
+&& sudo apt -y dist-upgrade \
+&& sudo apt -y clean \
+&& sudo apt -y autoclean \
+&& sudo apt -y autoremove \
+--purge \
 && echo 'Done.'
