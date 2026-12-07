@@ -5,12 +5,14 @@ sudo apt update \
 ; then \
 sudo apt -y install \
 linux-headers-arm64 \
+linux-image-arm64 \
 ; fi \
 && if \
 [[ $(uname -m) == "x86_64" ]] \
 ; then \
 sudo apt -y install \
 linux-headers-amd64 \
+linux-image-amd64 \
 ; fi \
 && echo popularity-contest popularity-contest/participate boolean true | \
 sudo debconf-set-selections \
