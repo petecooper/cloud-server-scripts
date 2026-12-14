@@ -7,6 +7,7 @@ rm -f \
 /var/log/fail2ban.log.* \
 /var/log/kern.log.* \
 /var/log/mail.log.* \
+/var/log/popularity-contest.* \
 /var/log/syslog.* \
 /var/log/ufw.log.* \
 /var/log/user.log.*
