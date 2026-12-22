@@ -59,6 +59,11 @@ libargon2-dev \
 libatomic-ops-dev \
 libbison-dev \
 libboost-dev \
+libboost-filesystem-dev \
+libboost-program-options-dev \
+libboost-regex-dev \
+libboost-system-dev \
+libboost-thread-dev \
 libbpf-dev \
 libbpf-tools \
 libbpfcc-dev \
