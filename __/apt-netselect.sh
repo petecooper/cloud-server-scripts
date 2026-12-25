@@ -6,7 +6,7 @@ sudo rm -f \
 --nonfree \
 --outfile \
 /etc/apt/sources.list.d/netselect-apt.list \
-&& sudo apt update
+&& sudo apt update \
 && sudo tree \
 -aghpu \
 --dirsfirst \
