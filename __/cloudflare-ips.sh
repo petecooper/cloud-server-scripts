@@ -17,4 +17,9 @@ root:root \
 && sudo chown root:sudo \
 /etc/opt/cloudflare/*.txt \
 && sudo chmod 755 \
-/etc/opt/cloudflare/*.txt
+/etc/opt/cloudflare/*.txt \
+&& sudo /usr/bin/tree \
+-aghpu \
+--dirsfirst \
+--du \
+/etc/opt/
