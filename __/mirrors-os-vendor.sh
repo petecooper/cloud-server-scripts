@@ -14,6 +14,5 @@ root:sudo \
 && sudo chmod \
 644 \
 /etc/mirrors-os-vendor \
-&& cat \
-/etc/mirrors-os-vendor \
+&& echo -e $(cat /etc/mirrors-os-vendor | wc -l) 'vendor mirrors.' \
 ; fi
