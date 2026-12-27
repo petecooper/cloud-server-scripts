@@ -1,4 +1,7 @@
 #!/bin/bash
+if \
+[[ $(awk -F= '$1=="ID" { print $2 ;}' /etc/os-release) = "debian" ]] \
+; then \
 curl -s https://www.debian.org/mirror/list-full | \
 grep 'ftp.*debian\.org</tt>' | \
 sed 's/Site: <tt>//;s/<\/tt><br>//' \
@@ -12,4 +15,5 @@ root:sudo \
 644 \
 /etc/mirrors-os-vendor \
 && cat \
-/etc/mirrors-os-vendor
+/etc/mirrors-os-vendor \
+; fi
